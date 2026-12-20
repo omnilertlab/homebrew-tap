@@ -18,9 +18,20 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install from formula
-        run: brew install --build-from-source ./Formula/mcp-doctor.rb
+      - name: Tap this checkout and install
+        run: |
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          TAP_DIR="$(brew --repository)/Library/Taps/omnilertlab"
+          mkdir -p "$TAP_DIR"
+          ln -sfn "$GITHUB_WORKSPACE" "$TAP_DIR/homebrew-tap"
+          brew install --build-from-source omnilertlab/tap/mcp-doctor
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
       - name: Smoke test
         run: |
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
           mcp-doctor --version
-          brew test mcp-doctor
+          brew test omnilertlab/tap/mcp-doctor
