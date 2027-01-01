@@ -1,28 +1,28 @@
 class Plasma < Formula
-  desc "Sub-1MB container TUI + safe MCP server: disk reclaim, OOM diagnostics, port maps"
+  desc "~1MB container TUI + safe MCP server: disk reclaim, OOM diagnostics, port maps"
   homepage "https://omnilertlab.github.io/plasma/"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/omnilertlab/plasma/releases/download/v0.2.0/plasma-macos-arm64"
-      sha256 "6d8864985c843d8e7967dc98fc783528166dc753d7dd7f151815d7c87ab2b843"
+      url "https://github.com/omnilertlab/plasma/releases/download/v0.3.0/plasma-macos-arm64"
+      sha256 "27040ffd6d473d29cd417f44287609835037a5af57ea93196bd754486bb0e34c"
     end
     on_intel do
-      url "https://github.com/omnilertlab/plasma/releases/download/v0.2.0/plasma-macos-x86_64"
-      sha256 "1124cd58b9fb51be15dcec2e2e0f62dd96de215abe002af121e8b11183e82b79"
+      url "https://github.com/omnilertlab/plasma/releases/download/v0.3.0/plasma-macos-x86_64"
+      sha256 "a86e42fc2152b690a8ae45cf85bba04971bcb073b620f45f8ebf08cda23e183e"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/omnilertlab/plasma/releases/download/v0.2.0/plasma-linux-x86_64"
-      sha256 "7176ed3abcb31d8709f1c8b389a2b5b78701d3eee70d36c1770845dce4805cc9"
+      url "https://github.com/omnilertlab/plasma/releases/download/v0.3.0/plasma-linux-x86_64"
+      sha256 "8674e8445ed2e4519fdc8a5188618debca2cbe103c7b26cf3dc54bb3383b61a6"
     end
     on_arm do
-      url "https://github.com/omnilertlab/plasma/releases/download/v0.2.0/plasma-linux-arm64"
-      sha256 "7eb85fa9277f1f662106a67ff153b1aa02322e545829f3e2d6102fb6cd902501"
+      url "https://github.com/omnilertlab/plasma/releases/download/v0.3.0/plasma-linux-arm64"
+      sha256 "369bfd220cf62ce558718f6be8cd283392e8f6d7059f0f986d4f1e4790fc2548"
     end
   end
 
